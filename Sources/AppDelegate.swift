@@ -75,6 +75,12 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         webView.uiDelegate = self
         webView.allowsBackForwardNavigationGestures = false
         webView.scrollView.contentInsetAdjustmentBehavior = .never
+        // 允许下拉回弹：uni-app 的下拉刷新依赖 overscroll 手势
+        // alwaysBounceVertical 默认 false，内容不足一屏时拉不动刷新
+        webView.scrollView.alwaysBounceVertical = true
+        webView.scrollView.bounces = true
+        webView.scrollView.bouncesZoom = false
+        webView.scrollView.showsVerticalScrollIndicator = false
         webView.isOpaque = false
         webView.backgroundColor = .clear
         webView.scrollView.backgroundColor = .clear
